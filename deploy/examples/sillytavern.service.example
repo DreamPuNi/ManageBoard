@@ -1,0 +1,15 @@
+[Unit]
+Description=SillyTavern
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/SillyTavern
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+User=sillytavern
+Group=sillytavern
+
+[Install]
+WantedBy=multi-user.target

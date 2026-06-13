@@ -1,0 +1,12 @@
+<div class="metric-grid" id="metrics">
+  {% for metric in snapshot.metrics %}
+    <article class="metric-card">
+      <span>{{ metric.label }}</span>
+      <strong>{{ metric.value }}</strong>
+      <small>{{ metric.detail }}</small>
+      {% if metric.percent is not none %}
+        <div class="meter"><i style="width: {{ metric.percent }}%"></i></div>
+      {% endif %}
+    </article>
+  {% endfor %}
+</div>

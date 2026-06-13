@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ note.name if note else "新建笔记" }} - ManageBoard{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Markdown</p>
+      <h1>{{ note.name if note else "新建笔记" }}</h1>
+      <p class="muted">这里是纯 Markdown 编辑器。先保证可控和稳定，复杂预览、搜索和版本历史后面再加。</p>
+    </div>
+    <a class="ghost-button" href="/notes">返回笔记</a>
+  </header>
+
+  <form class="panel editor-panel" action="{{ '/notes/update' if note else '/notes/create' }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if note %}
+      <input type="hidden" name="path" value="{{ note.path }}">
+      <div class="editor-meta">
+        <span>{{ note.path }}</span>
+      </div>
+    {% else %}
+      <div class="editor-fields">
+        <label>
+          标题
+          <input name="title" placeholder="例如 VPS 部署记录" required>
+        </label>
+        <label>
+          文件夹
+          <input name="folder" placeholder="例如 服务器/部署">
+        </label>
+      </div>
+    {% endif %}
+    <textarea class="md-editor" name="content" spellcheck="false">{{ content }}</textarea>
+    <div class="editor-actions">
+      <button type="submit">保存</button>
+    </div>
+  </form>
+{% endblock %}

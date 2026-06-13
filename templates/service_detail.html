@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} - ManageBoard{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ service.category }}</p>
+      <h1>{{ service.name }}</h1>
+      <p class="muted">{{ service.description }}</p>
+    </div>
+    <a class="ghost-button" href="/functions">返回功能页</a>
+  </header>
+
+  <div class="service-detail-layout">
+    <div class="service-grid">
+      {% include "partials/service_card.html" %}
+    </div>
+
+    <div class="service-side">
+      {% if service.can_configure %}
+        <section class="panel config-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Config</p>
+              <h2>服务配置</h2>
+            </div>
+          </div>
+
+          {% if service.config_url %}
+            <a class="external-config" href="{{ service.config_url }}" target="_blank" rel="noopener noreferrer">
+              打开 {{ service.name }} 配置界面
+            </a>
+            <p class="muted">这个服务自带配置界面，面板只提供跳转入口。</p>
+          {% endif %}
+
+          {% if service.config_fields %}
+            <form class="content-form service-config-form" action="/functions/{{ service.id }}/config" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              {% for field in service.config_fields %}
+                <label>
+                  {{ field.label }}
+                  <input
+                    name="{{ field.name }}"
+                    type="{{ field.type }}"
+                    placeholder="{{ field.placeholder }}"
+                    value="{{ '' if field.type == 'password' else service_settings.get(field.name, '') }}"
+                  >
+                  {% if field.help %}
+                    <small>{{ field.help }}</small>
+                  {% endif %}
+                </label>
+              {% endfor %}
+              <button type="submit">保存配置</button>
+              <p class="hint">配置会保存到服务器本地 `var/service-settings.yml`。如果你需要让 systemd 服务读取这些值，还要把 unit 或启动脚本接上。</p>
+            </form>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Logs</p>
+            <h2>最近日志</h2>
+          </div>
+          <button
+            class="mini-button"
+            hx-get="/api/services/{{ service.id }}/logs"
+            hx-target="#logs"
+            hx-swap="outerHTML"
+          >刷新</button>
+        </div>
+        <div id="logs">
+          {% include "partials/logs.html" %}
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}

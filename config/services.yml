@@ -1,0 +1,64 @@
+services:
+  - id: proxy
+    name: VPN
+    description: 网络代理服务入口，建议映射到 xray、sing-box 或 clash 对应的 systemd unit。
+    category: 网络
+    systemd_unit: xray.service
+    enabled_actions: [start, stop, restart]
+    log_lines: 120
+
+  - id: zerotier
+    name: ZeroTier
+    description: 虚拟局域网服务，用来把 VPS、电脑和其他设备组进同一个私有网络。
+    category: 网络
+    systemd_unit: zerotier-one.service
+    enabled_actions: [start, stop, restart]
+    log_lines: 120
+    config_url: https://my.zerotier.com/network
+
+  - id: openclaw
+    name: OpenClaw
+    description: OpenClaw AI 服务进程。若尚未包装成 systemd 服务，需要先创建 openclaw.service。
+    category: AI
+    systemd_unit: openclaw.service
+    enabled_actions: [start, stop, restart]
+    log_lines: 120
+    config_fields:
+      - name: OPENAI_API_KEY
+        label: OpenAI API Key
+        type: password
+        placeholder: sk-...
+        help: 留空保存时会保留原值。
+      - name: OPENAI_BASE_URL
+        label: OpenAI Base URL
+        type: url
+        placeholder: https://api.openai.com/v1
+        help: 兼容代理或自建网关时填写。
+
+  - id: claude-code
+    name: Claude Code
+    description: Claude Code 或相关常驻服务。CLI 本身不一定适合常驻，建议只管理你封装后的服务。
+    category: AI
+    systemd_unit: claude-code.service
+    enabled_actions: [restart]
+    log_lines: 120
+    config_fields:
+      - name: ANTHROPIC_API_KEY
+        label: Claude API Key
+        type: password
+        placeholder: sk-ant-...
+        help: 留空保存时会保留原值。
+      - name: ANTHROPIC_BASE_URL
+        label: Claude Base URL
+        type: url
+        placeholder: https://api.anthropic.com
+        help: 使用代理或第三方兼容端点时填写。
+
+  - id: sillytavern
+    name: SillyTavern
+    description: 角色聊天与前端交互服务，建议用 systemd 固定运行目录、端口和环境变量。
+    category: AI
+    systemd_unit: sillytavern.service
+    enabled_actions: [start, stop, restart]
+    log_lines: 120
+    config_url: http://127.0.0.1:8001

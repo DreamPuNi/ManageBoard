@@ -1,0 +1,16 @@
+[Unit]
+Description=ManageBoard VPS Panel
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ManageBoard
+EnvironmentFile=/opt/ManageBoard/.env
+ExecStart=/opt/ManageBoard/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+User=manageboard
+Group=manageboard
+
+[Install]
+WantedBy=multi-user.target

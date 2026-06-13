@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}功能 - ManageBoard{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Functions</p>
+      <h1>功能与服务</h1>
+      <p class="muted">这里只管理白名单 systemd 服务。想扩展功能，就先把工具包装成服务，再写进配置。</p>
+    </div>
+  </header>
+
+  {% for category, services in groups.items() %}
+    <section class="service-group">
+      <h2>{{ category }}</h2>
+      <div class="service-grid">
+        {% for service in services %}
+          {% include "partials/service_card.html" %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% endblock %}

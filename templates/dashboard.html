@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}总览 - ManageBoard{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Online · {{ snapshot.timestamp }}</p>
+      <h1>盈子的小窝</h1>
+      <p class="hero-text">粉色外壳，硬核内胆。这里负责看住你的日本 VPS、AI 服务和常驻工具。</p>
+      <div id="metrics" hx-get="/partials/metrics" hx-trigger="every 8s" hx-swap="outerHTML">
+        {% include "partials/metrics.html" %}
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="/static/assets/hero-anime.png" alt="ManageBoard anime assistant">
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div id="service-summary" hx-get="/partials/service-summary" hx-trigger="every 10s" hx-swap="outerHTML">
+      {% include "partials/service_summary.html" %}
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">System</p>
+          <h2>主机信息</h2>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>系统</dt><dd>{{ snapshot.platform }}</dd></div>
+        <div><dt>Python</dt><dd>{{ snapshot.python }}</dd></div>
+        <div><dt>运行时间</dt><dd>{{ snapshot.uptime }}</dd></div>
+        <div><dt>负载</dt><dd>{{ snapshot.load }}</dd></div>
+      </dl>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Generic Node Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/your-app
+EnvironmentFile=-/opt/your-app/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+User=your-user
+Group=your-user
+
+[Install]
+WantedBy=multi-user.target

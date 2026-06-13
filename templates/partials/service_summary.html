@@ -1,0 +1,24 @@
+<div class="panel" id="service-summary">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Services</p>
+      <h2>服务健康度</h2>
+    </div>
+    <a class="ghost-button" href="/functions">进入功能</a>
+  </div>
+  <div class="summary-row">
+    <div><strong>{{ service_summary.total }}</strong><span>全部</span></div>
+    <div><strong>{{ service_summary.running }}</strong><span>运行中</span></div>
+    <div><strong>{{ service_summary.abnormal }}</strong><span>异常</span></div>
+    <div><strong>{{ service_summary.unavailable }}</strong><span>本地不可用</span></div>
+  </div>
+  <div class="compact-list">
+    {% for service in services %}
+      <a href="/functions/{{ service.id }}">
+        <span class="status-dot {{ 'ok' if service.is_active else 'warn' }}"></span>
+        <span>{{ service.name }}</span>
+        <small>{{ service.active_state }}</small>
+      </a>
+    {% endfor %}
+  </div>
+</div>

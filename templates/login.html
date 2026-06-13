@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}登录 - ManageBoard{% endblock %}
+{% block content %}
+  <section class="login-panel">
+    <div>
+      <p class="eyebrow">Private VPS Panel</p>
+      <h1>欢迎回来</h1>
+      <p class="muted">这是公网管理入口，别把密码设成好猜的东西。可爱不等于放松警惕。</p>
+    </div>
+    <form action="/login" method="post" class="login-form">
+      {% if error %}
+        <div class="alert danger">{{ error }}</div>
+      {% endif %}
+      <label>
+        用户名
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>
+        密码
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">登录</button>
+      <p class="hint">开发环境默认账号密码：admin / admin。部署前必须修改。</p>
+    </form>
+  </section>
+{% endblock %}

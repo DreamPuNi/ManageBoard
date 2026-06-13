@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}云存储 - ManageBoard{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Cloud Storage</p>
+      <h1>云存储</h1>
+      <p class="muted">这里放轻量文件和文档附件。它不是大文件网盘，首版限制单文件 5MB。</p>
+    </div>
+  </header>
+
+  <section class="grid two">
+    <form class="panel content-form" action="/storage/upload" method="post" enctype="multipart/form-data">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Upload</p>
+          <h2>上传文件</h2>
+        </div>
+      </div>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>
+        文件夹
+        <input name="folder" placeholder="例如 docs/附件">
+      </label>
+      <label>
+        文件
+        <input name="file" type="file" required>
+      </label>
+      <button type="submit">上传</button>
+    </form>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Boundary</p>
+          <h2>用途边界</h2>
+        </div>
+      </div>
+      <p class="muted">适合放 Markdown 附件、小配置、小图片、小文本。不要拿它当公开下载站，也不要放密钥。</p>
+    </div>
+  </section>
+
+  <section class="content-list">
+    {% for folder, files in groups.items() %}
+      <div class="folder-section">
+        <h2>{{ folder }}</h2>
+        <div class="file-grid">
+          {% for file in files %}
+            <a class="file-card" href="/storage/download?path={{ file.path | urlencode }}">
+              <strong>{{ file.name }}</strong>
+              <span>{{ file.path }}</span>
+              <small>{{ "%.1f"|format(file.size / 1024) }} KB</small>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>还没有文件</h2>
+        <p>上传一个轻量文档或附件，它会保存在服务器本地。</p>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}

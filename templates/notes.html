@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}笔记 - ManageBoard{% endblock %}
+{% macro render_tree(node) %}
+  <ul class="note-tree">
+    {% for name, child in node.folders.items() %}
+      <li>
+        <details open>
+          <summary>
+            <span class="tree-icon">▸</span>
+            <span>{{ name }}</span>
+          </summary>
+          {{ render_tree(child) }}
+        </details>
+      </li>
+    {% endfor %}
+    {% for note in node.files %}
+      <li>
+        <a class="tree-file" href="/notes/edit?path={{ note.path | urlencode }}">
+          <span>MD</span>
+          <strong>{{ note.name }}</strong>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Notes</p>
+      <h1>笔记</h1>
+      <p class="muted">Markdown 文档集中放在这里。左侧按文件夹组织，右上角处理新建和上传。</p>
+    </div>
+    <details class="action-menu">
+      <summary class="ghost-button" role="button">笔记操作</summary>
+      <div class="action-menu-panel">
+        <a class="action-menu-item" href="/notes/new">新建笔记</a>
+        <form class="content-form compact-upload" action="/notes/upload" method="post" enctype="multipart/form-data">
+          <div>
+            <p class="eyebrow">Upload</p>
+            <h2>上传 Markdown</h2>
+          </div>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label>
+            文件夹
+            <input name="folder" placeholder="例如 ai/提示词">
+          </label>
+          <label>
+            Markdown 文件
+            <input name="file" type="file" accept=".md,text/markdown,text/plain" required>
+          </label>
+          <button type="submit">上传</button>
+        </form>
+      </div>
+    </details>
+  </header>
+
+  <section class="notes-workspace">
+    <aside class="notes-sidebar">
+      <div class="panel note-tree-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Library</p>
+            <h2>文件树</h2>
+          </div>
+        </div>
+        {% if tree.folders or tree.files %}
+          {{ render_tree(tree) }}
+        {% else %}
+          <p class="muted">还没有 Markdown 文档。</p>
+        {% endif %}
+      </div>
+
+      <div class="panel note-rule">
+        <p class="eyebrow">Rule</p>
+        <h2>组织方式</h2>
+        <p class="muted">文件夹就是真实目录，例如 <code>ai/模型</code>、<code>服务器/部署</code>。不要把这里当网盘塞大文件，笔记模块只处理 Markdown。</p>
+      </div>
+    </aside>
+
+    <div class="notes-main">
+      <section class="content-list compact">
+        {% for folder, notes in groups.items() %}
+          <div class="folder-section">
+            <h2>{{ folder }}</h2>
+            <div class="file-grid">
+              {% for note in notes %}
+                <a class="file-card" href="/notes/edit?path={{ note.path | urlencode }}">
+                  <strong>{{ note.name }}</strong>
+                  <span>{{ note.path }}</span>
+                  <small>{{ "%.1f"|format(note.size / 1024) }} KB</small>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          <div class="empty-state">
+            <h2>还没有笔记</h2>
+            <p>先新建一篇，或者上传一个 `.md` 文件。</p>
+            <a class="ghost-button empty-action" href="/notes/new">新建笔记</a>
+          </div>
+        {% endfor %}
+      </section>
+    </div>
+  </section>
+{% endblock %}

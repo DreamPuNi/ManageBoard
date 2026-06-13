@@ -1,0 +1,25 @@
+# Install with:
+# sudo visudo -f /etc/sudoers.d/manageboard
+#
+# Replace `manageboard` with the Linux user running ManageBoard.
+# Keep this file narrow. Do not grant full sudo.
+
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl is-active xray.service, /usr/bin/systemctl is-enabled xray.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl start xray.service, /usr/bin/systemctl stop xray.service, /usr/bin/systemctl restart xray.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/journalctl -u xray.service -n * --no-pager --output short-iso
+
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl is-active zerotier-one.service, /usr/bin/systemctl is-enabled zerotier-one.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl start zerotier-one.service, /usr/bin/systemctl stop zerotier-one.service, /usr/bin/systemctl restart zerotier-one.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/journalctl -u zerotier-one.service -n * --no-pager --output short-iso
+
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl is-active openclaw.service, /usr/bin/systemctl is-enabled openclaw.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl start openclaw.service, /usr/bin/systemctl stop openclaw.service, /usr/bin/systemctl restart openclaw.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/journalctl -u openclaw.service -n * --no-pager --output short-iso
+
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl is-active claude-code.service, /usr/bin/systemctl is-enabled claude-code.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl restart claude-code.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/journalctl -u claude-code.service -n * --no-pager --output short-iso
+
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl is-active sillytavern.service, /usr/bin/systemctl is-enabled sillytavern.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/systemctl start sillytavern.service, /usr/bin/systemctl stop sillytavern.service, /usr/bin/systemctl restart sillytavern.service
+manageboard ALL=(root) NOPASSWD: /usr/bin/journalctl -u sillytavern.service -n * --no-pager --output short-iso

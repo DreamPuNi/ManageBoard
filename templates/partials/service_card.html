@@ -1,0 +1,33 @@
+<article class="service-card" id="service-{{ service.id }}">
+  {% if flash %}
+    <div class="alert {{ 'success' if ok else 'danger' }}">{{ flash }}</div>
+  {% endif %}
+  <div class="service-top">
+    <div>
+      <p class="eyebrow">{{ service.category }}</p>
+      <h3><a href="/functions/{{ service.id }}">{{ service.name }}</a></h3>
+    </div>
+    <span class="pill {{ 'ok' if service.is_active else 'warn' }}">{{ service.active_state }}</span>
+  </div>
+  <p>{{ service.description }}</p>
+  <dl class="mini-facts">
+    <div><dt>Unit</dt><dd>{{ service.systemd_unit }}</dd></div>
+    <div><dt>Enabled</dt><dd>{{ service.enabled_state }}</dd></div>
+  </dl>
+  <div class="actions">
+    {% for action in service.enabled_actions %}
+      <form
+        hx-post="/api/services/{{ service.id }}/{{ action }}"
+        hx-target="#service-{{ service.id }}"
+        hx-swap="outerHTML"
+        method="post"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">{{ {"start": "启动", "stop": "停止", "restart": "重启"}[action] }}</button>
+      </form>
+    {% endfor %}
+    {% if service.can_configure %}
+      <a class="mini-button inline-link" href="/functions/{{ service.id }}">配置</a>
+    {% endif %}
+  </div>
+</article>
